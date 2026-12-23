@@ -143,7 +143,7 @@ def callback_breakdown(model: Any, method: str = "original", repeats: int = 20) 
     Returns ``{"func", "grad", "jac", "hess", "hess_over_func"}`` (the first four
     are fractions summing to 1; the last is the Hessian/function cost ratio).
     """
-    from discopt.solvers.nlp_pounce import NLPEvaluator
+    from discopt._relax.nlp_evaluator import NLPEvaluator
 
     target = model if method == "original" else aggregate(model, method=method).reduced_model
     ev = NLPEvaluator(target)

@@ -13,7 +13,7 @@ targets — integer/binary variables are handled by integer branching, and
 indexed/array references are not the per-scalar defining-equation pattern.  This
 matches the scope of the three existing Rust presolve passes
 (``eliminate`` / ``aggregate`` / ``factorable_elim``) and of
-:mod:`discopt._jax.dependent_vars`, whose affine-coefficient analyzers we reuse
+:mod:`discopt._relax.dependent_vars`, whose affine-coefficient analyzers we reuse
 here rather than re-deriving.
 
 The two subroutines the paper names in Table 1 are exposed directly:

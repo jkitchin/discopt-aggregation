@@ -339,7 +339,7 @@ def test_sum_over_array_operand_declines_scalar_coefficient():
 
 def test_affine_coefficients_hand_models_match_oracle():
     """Hand bodies: affine_coefficients agrees with _isolated_affine_coeff."""
-    from discopt._jax.dependent_vars import _isolated_affine_coeff
+    from discopt._relax.dependent_vars import _isolated_affine_coeff
 
     from discopt.aggregation.exprwalk import affine_coefficients, collect_variable_names
 
@@ -383,7 +383,7 @@ def test_affine_coefficients_matches_oracle_on_problem_corpus():
     per (body, variable) — coefficient to 1e-12 when affine, None-agreement
     otherwise.  Target >= 400 checks, zero mismatches.
     """
-    from discopt._jax.dependent_vars import _isolated_affine_coeff
+    from discopt._relax.dependent_vars import _isolated_affine_coeff
     from discopt.modeling.core import Constraint
 
     from discopt.aggregation.api import aggregate

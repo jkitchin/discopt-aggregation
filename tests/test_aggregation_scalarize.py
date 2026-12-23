@@ -98,7 +98,9 @@ def test_abstain_on_partial_index_2d():
     m = dm.Model("p")
     b = m.continuous("b", shape=(2, 2), lb=-1, ub=1)
     s = m.continuous("s", shape=(2,), lb=-5, ub=5)
-    m.subject_to(s[0] - b[0][0] == 0.0)  # b[0] is a partial index (a row) -> abstain b
+    # dm.sum(b[0]) uses the row b[0], a partial index -> abstain b.  (Chained
+    # b[0][0] no longer works here: discopt >= 0.17 folds it to the full index b[0, 0].)
+    m.subject_to(s[0] - dm.sum(b[0]) == 0.0)
     m.minimize(s[0] ** 2 + s[1] ** 2)
     _, smap = scalarize_model(m)
     assert "b" not in smap.scalarized
