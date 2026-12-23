@@ -101,7 +101,7 @@ def test_exact_hessian_nnz_none_when_evaluator_fails(monkeypatch):
         def __init__(self, *a, **k):
             raise RuntimeError("cannot build")
 
-    monkeypatch.setattr("discopt._jax.nlp_evaluator.NLPEvaluator", _Boom)
+    monkeypatch.setattr("discopt._relax.nlp_evaluator.NLPEvaluator", _Boom)
     assert metrics.exact_hessian_nnz(m) is None  # degrades gracefully
 
 

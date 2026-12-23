@@ -82,7 +82,7 @@ def _function_bodies(model: Any) -> list[Any]:
 def exact_hessian_nnz(model: Any) -> int | None:
     """Exact Lagrangian-Hessian lower-triangle nonzero count via AD.
 
-    Uses discopt's :class:`~discopt._jax.nlp_evaluator.NLPEvaluator` to obtain the
+    Uses discopt's :class:`~discopt._relax.nlp_evaluator.NLPEvaluator` to obtain the
     true second-derivative sparsity (the paper's Table 4 quantity).  Returns
     ``0`` for a model with no variables and ``None`` if the evaluator cannot be
     built (e.g. no objective, or an unsupported construct) so callers degrade
@@ -91,7 +91,7 @@ def exact_hessian_nnz(model: Any) -> int | None:
     if not model._variables:
         return 0
     try:
-        from discopt._jax.nlp_evaluator import NLPEvaluator
+        from discopt._relax.nlp_evaluator import NLPEvaluator
 
         rows, _cols = NLPEvaluator(model).hessian_structure()
         return int(len(rows))
